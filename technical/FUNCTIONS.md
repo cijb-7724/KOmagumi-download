@@ -2,7 +2,7 @@
 
 [← 技術資料](README.md) · [全体の構成図](ARCHITECTURE.md)
 
-以下のパスは**非公開の開発リポジトリ内**の位置。公開リポジトリからソースを読めるという意味ではない。v0.9.3の実装に対応する。
+以下のパスは**非公開の開発リポジトリ内**の位置。公開リポジトリからソースを読めるという意味ではない。v0.9.4の実装に対応する。
 
 ## 計算の流れ
 
@@ -47,7 +47,7 @@ flowchart LR
 | `objectives.normalized_score(problem, measured)` | 同じ整数点を重み付き平均し0〜1へ。全対象なしはNone |
 | `solver.gap_details(problem, additions)` | 人物×日別の既存のみ/結果の空き・該当コマを提示 |
 
-`objective_bounds` の補助的な範囲と、現行9項目の正規化定義を混同しない。評価方式は [SCORE_POLICY.md](SCORE_POLICY.md) と `preference_scores.py` で追う。
+`objective_bounds` の補助的な範囲と、現行10項目の正規化定義を混同しない。評価方式は [SCORE_POLICY.md](SCORE_POLICY.md) と `preference_scores.py` で追う。
 
 ## 保存と画面
 
