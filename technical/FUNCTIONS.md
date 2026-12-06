@@ -2,7 +2,7 @@
 
 [← 技術資料](README.md) · [全体の構成図](ARCHITECTURE.md)
 
-以下のパスは**非公開の開発リポジトリ内**の位置。公開リポジトリからソースを読めるという意味ではない。v0.9.4の実装に対応する。
+以下のパスは**非公開の開発リポジトリ内**の位置。公開リポジトリからソースを読めるという意味ではない。v0.9.5の実装に対応する。
 
 ## 計算の流れ
 
@@ -38,16 +38,17 @@ flowchart LR
 
 | 関数 | 責務 |
 |---|---|
-| `objectives.weights_for(settings)` | 方式と重みを検証。v7/v8の編集値を保持し、旧方式は現初期値へ |
+| `objectives.weights_for(settings)` | v7以降の編集値を保持し、未登録の項目を初期値で補う |
 | `objectives.effective_weights(problem)` | 入力固定の適用条件により対象外を重み0にする |
 | `preference_scores.basis(problem)` | 固定授業と追加残数から分母・対象日・評価対象を固定する |
+| `preference_scores.teacher_new_day_plan(problem)` | 既存授業がない候補日を抽出し、新規出勤日数の上界を求める |
 | `preference_scores.measured_data(problem, additions)` | 合計時間割の占有・講習日・消化等を集計 |
 | `preference_scores.points(problem, data, ops=None)` | 同じ式を整数実測とCP-SAT演算の両方へ適用。段階ごとにfloor |
 | `objectives.protected_weights(problem)` | 配置係数 `10^6×有効重み合計+1`、0コマ人数の係数0 |
 | `objectives.normalized_score(problem, measured)` | 同じ整数点を重み付き平均し0〜1へ。全対象なしはNone |
 | `solver.gap_details(problem, additions)` | 人物×日別の既存のみ/結果の空き・該当コマを提示 |
 
-`objective_bounds` の補助的な範囲と、現行10項目の正規化定義を混同しない。評価方式は [SCORE_POLICY.md](SCORE_POLICY.md) と `preference_scores.py` で追う。
+`objective_bounds` の補助的な範囲と、現行11項目の正規化定義を混同しない。評価方式は [SCORE_POLICY.md](SCORE_POLICY.md) と `preference_scores.py` で追う。
 
 ## 保存と画面
 
